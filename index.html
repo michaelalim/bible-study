@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bible Study">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#17303a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>Bible Study Review</title>
+<link rel="stylesheet" href="app/style.css">
+</head>
+<body>
+<div id="rprog" aria-hidden="true"></div>
+<header id="top">
+  <div class="bar">
+    <a id="home" class="ib" href="#today" aria-label="Today" title="Today"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
+    <div class="bookpick"><button id="bookbtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="bookpanel"><span id="booklabel"></span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1.5 5 5 5-5"/></svg></button><div id="bookpanel" role="dialog" aria-label="Choose a book" hidden></div></div>
+    <nav id="tabs" aria-label="Parts"></nav>
+    <div class="tools">
+      <input id="q" type="search" placeholder="Search" aria-label="Search verses and notes" autocomplete="off">
+      <button id="theme" class="ib" title="Theme" aria-label="Theme">◐</button>
+      <a id="menu" class="ib" href="#settings" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M4 12h3M11 12h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/><circle cx="9" cy="12" r="2" style="display:none"/></svg></a>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1"></main>
+
+<nav id="bottomnav" aria-label="Parts"></nav>
+<div id="scrim" hidden></div>
+<aside id="drawer" aria-label="Reader" hidden></aside>
+<button id="fprint" class="fab fprint noprint" type="button" data-act="print" aria-label="Print all parts (A4)" title="Print all parts (A4)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V4h10v4M7 17H5a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><rect x="7" y="14" width="10" height="6" rx="1"/></svg></button>
+<button id="fwake" class="fab fwake noprint" type="button" data-act="wake" aria-pressed="false" aria-label="Keep screen on while reading" title="Keep screen on while reading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<noscript><p style="padding:2rem">This page needs JavaScript.</p></noscript>
+<script src="data/books.js"></script>
+<script src="app/core.js"></script>
+<script src="app/scene.js"></script>
+<script src="app/cards.js"></script>
+<script src="app/views.js"></script>
+<script src="app/app.js"></script>
+<script>
+  // offline copy + install support; only on a real web address (not when the file is opened directly)
+  if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
+    window.addEventListener("load", () => { try { navigator.serviceWorker.register("sw.js").catch(() => {}); } catch (e) {} });
+  }
+</script>
+</body>
+</html>

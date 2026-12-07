@@ -1,0 +1,11 @@
+{
+  "name": "bible-study",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Interactive Bible study review sheets, one book at a time. Open index.html in a browser.",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "check": "node tools/build.mjs --check",
+    "serve": "npx --yes serve ."
+  }
+}
